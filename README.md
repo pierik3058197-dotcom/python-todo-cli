@@ -42,7 +42,10 @@ python todo_app.py add "上传 GitHub"
 python todo_app.py list
 python todo_app.py complete 1
 python todo_app.py delete 2
+python todo_app.py search 周
 ```
+
+`search` 列出标题里包含关键字的待办，例如 `python todo_app.py search 周`。
 
 ## 编号模式
 

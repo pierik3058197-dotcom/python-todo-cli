@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from todo_app import add_todo, complete_todo, delete_todo, load_todos, renumber_todos
+from todo_app import add_todo, complete_todo, delete_todo, load_todos, renumber_todos, search_todos
 
 
 class TodoAppTests(unittest.TestCase):
@@ -35,6 +35,14 @@ class TodoAppTests(unittest.TestCase):
         todos = renumber_todos(self.file_path)
         self.assertEqual(todos[0]["id"], 1)
         self.assertEqual(todos[0]["title"], "第二项")
+
+    def test_search_todos(self):
+        add_todo("写周报", self.file_path)
+        add_todo("周五组会", self.file_path)
+        add_todo("买牛奶", self.file_path)
+        found = search_todos("周", self.file_path)
+        self.assertEqual([t["title"] for t in found], ["写周报", "周五组会"])
+        self.assertEqual(search_todos("电影", self.file_path), [])
 
 
 if __name__ == "__main__":
